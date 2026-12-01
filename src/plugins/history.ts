@@ -26,6 +26,7 @@ import { type IAgentRuntime, type Memory, type Plugin, ModelType } from "@elizao
 import * as fs from "node:fs/promises";
 import * as fsSync from "node:fs";
 import * as path from "node:path";
+import { isLedgerTopic } from "./girl-math";
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -323,6 +324,8 @@ export const historyProvider = {
   dynamic: false,
   description: "Everything that happened so far: weekly summaries and this week's daily updates",
   get: async (_runtime: IAgentRuntime, _message: Memory): Promise<{ text: string }> => {
+    // 1 Dec 2026: in chat, history only when the message is about her week, money or ledgers.
+    if (!isLedgerTopic(_message?.content?.text)) return { text: "" };
     const summaries = await readWeeklySummaries();
     const dailies = await readDailiesSince(await lastSummaryTime());
     return {

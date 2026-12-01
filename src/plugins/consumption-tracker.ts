@@ -76,6 +76,7 @@ import {
 import * as fs from "node:fs/promises";
 import * as fsSync from "node:fs";
 import * as path from "node:path";
+import { isLedgerTopic } from "./girl-math";
 
 const VM_WATTS = 2 * 3.5 + 4 * 0.392;   // 8.568 W: 2 vCPU at max watts + 4 GB RAM (Cloud Carbon Footprint)
 const PUE = 1.16;                         // Hetzner, upper end of 1.10–1.16
@@ -325,6 +326,9 @@ export const ledgerProvider = {
   dynamic: false,
   description: "Current state of all three ledgers",
   get: async (_runtime: IAgentRuntime, _message: Memory): Promise<{ text: string }> => {
+    // 1 Dec 2026: in chat, numbers only when the message is about money, ledgers or her week —
+    // otherwise every answer turned back to her balance.
+    if (!isLedgerTopic(_message?.content?.text)) return { text: "" };
     const read = (file: string): string => {
       try {
         return fsSync.readFileSync(path.join(FACTS_DIR, file), "utf8")
