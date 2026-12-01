@@ -1,15 +1,15 @@
+# secrets
 .env
-.eliza/
-node_modules/
-*.bak
-.env
-.eliza/
-node_modules/
-*.bak
+*keypair*.json
 
-# server state, build output, logs (added 1 Dec 2026)
-assets/
+# dependencies, build, local data
+node_modules/
 dist/
+.eliza/
+*.tsbuildinfo
+
+# server state and logs
+assets/
 .start_time
 *.log
-*.tsbuildinfo
+*.bak
