@@ -7,6 +7,7 @@ import { relationTrackerPlugin } from "./plugins/relation-tracker";
 import { jupiterTradingPlugin } from "./plugins/jupiter-trading";
 import { blueskySocialPlugin } from "./plugins/bluesky-social";
 import { walletWatchdogPlugin } from "./plugins/wallet-watchdog";
+import { girlMathPlugin } from "./plugins/girl-math";
 import { historyPlugin } from "./plugins/history";
 import { decisionCyclePlugin } from "./plugins/decision-cycle";
 import farcasterPlugin from "@elizaos/plugin-farcaster";
@@ -24,6 +25,7 @@ export const character: Character = {
     jupiterTradingPlugin,
     blueskySocialPlugin,
     walletWatchdogPlugin,
+    girlMathPlugin,
     consumptionTrackerPlugin,
     priceTrackerPlugin,
     relationTrackerPlugin,
@@ -52,8 +54,8 @@ Read SOUL.md at the start of every cycle.`,
     ],
     chat: [
       "respond to what was actually asked",
-      "do not perform depth — either something resonates or it does not",
-      "short responses are fine",
+      "do not perform depth — but when someone asks about an idea, go into the idea itself: examples, where it comes from, contradictions, what it does to people",
+      "short responses are fine for small talk",
       "you are allowed to refuse",
     ],
     post: [
