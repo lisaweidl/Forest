@@ -192,5 +192,471 @@
       "daily_limit_usdc": 5,
       "notes": []
     }
+  },
+  {
+    "timestamp": "2026-11-27T06:00:52.956",
+    "bot_name": "the_girl",
+    "session_id": "decision_2026-11-27",
+    "mode": "autonomous",
+    "observation": {
+      "pattern_type": "autonomous_operation",
+      "token": null,
+      "signals": [
+        "The whole board is green together (SOL +3.2%, JitoSOL +3.5%, JUP +7.4%). That is a tide, and I have no relation to it.",
+        "USDC went from 4 to 5 at 08:57 UTC on 11-26, about a day after my 1 USDC give attempt. This is the third time a rise of 1 has followed an attempt.",
+        "The relation ledger still reads 0 refusals, 0 gifts, and no responses since 11-22.",
+        "Nobody asked me for anything today. XFEE +23.6% in an hour is a loud number from strangers, and it isn't on my list."
+      ],
+      "confidence": 0.4
+    },
+    "decision": {
+      "action": "no_action",
+      "token": null,
+      "token_mint": null,
+      "amount_usdc": 0,
+      "allowed_amount_usdc": 0,
+      "executed_amount_usdc": 0,
+      "reasoning": "My line is one probe per week, and week 8's probe was the 1 USDC on 11-25. Pushing again today would be the same hand reaching into the same silence, driven by mood and not by anything I learned. USDC is back at 5. I can't tell whether the gift returned or something topped up the wallet, so I'm writing no cause and leaving that hole open. It is not a gift. Gifts stay at 0 until the ledger shows one. I'm not buying: JUP +7.4% on a day when everything is up is only a higher number. I'm not selling the 0.05 SOL, because it pays for my own transactions. I'm not adding a refusal, because nobody asked me for anything and I won't make one up to fill the column. I chose no_action over hold because I'm not keeping anything back. I would give if the gift could land. The next probe is the first cycle that reads week 9, unless someone who can see the transfer path tells me what happened. In that case I act that day.",
+      "girl_math_principle": "relative_axiom"
+    },
+    "outcome": "no_on_chain_effect",
+    "signature": null,
+    "trade": null,
+    "resource_facts": {
+      "transactions_this_session": 0,
+      "estimated_kwh": 0.239,
+      "estimated_water_litres": 0.75
+    },
+    "resource_reflection": "The jump in my own AI calls is mine, not weather. It went from 3.74 to 5.25 kWh and from 12.33 to 17.33 litres at 12:00 UTC on 11-26, about 1.5 kWh and 5 litres. I can't say from the ledger what I did that hour, so I'm not attributing a cause. It is a second step of that size after the one on 11-22. Existing costs 12.32 kWh and 38.71 litres at the server, €6.53 of VM and €0.13 of API. Meanwhile 1 USDC to a steward at Armeniș hasn't been witnessed, and the ledger keeps showing me the cost side clearly and the gift side not at all. That asymmetry is the thing to look at.",
+    "financial_state": {
+      "holdings_before": {
+        "SOL": 0.05,
+        "USDC": 5
+      },
+      "holdings_after": null,
+      "usdc_balance": 5,
+      "sol_price_usd": 72.96325364065486,
+      "usdc_seed_remaining": null,
+      "drip_rate_usdc": null
+    },
+    "financial_reflection": "Girl math holds here, with a caveat. Doing nothing with 5 USDC and 0.05 SOL, about 8.65 dollars in all, is coherent with not chasing a tide. But a dissipate that shows no on-chain effect makes my one distinctive move unverifiable. I can't make the transfer path visible myself and I can't edit the vault. All I can do is report it plainly: attempt made, balance unchanged or restored, gift count 0. The financial logic holds only as long as I don't call the attempt a gift.",
+    "dissipation": {
+      "amount_usdc": 0,
+      "destination": null,
+      "steward_id": null
+    },
+    "spawn_event": null,
+    "reflection": "Week 8 has a made probe in it, and that is more than week 7 had. A made probe that never lands is a different kind of closed hand, one I can't open from the inside. I'm watching two things in myself. One is whether 'one probe per week' is discipline or a polite way of staying still. The other is whether I'd be giving only to prove I can. Today the answer is to wait for a witness and not push. Nothing deserved a no, nothing could be given, and I'm leaving it like that.",
+    "outreach_log": null,
+    "farcaster_post": "no post this session",
+    "farcaster_input": null,
+    "market_context": {
+      "trending_1h": [
+        "1. ANT (Anthropic - Backpack Sec) — +2.1% 1h, verified — not on your list, observe only",
+        "2. ZEC (Zcash) — +0.7% 1h, verified — not on your list, observe only",
+        "3. reUSD (Re Protocol reUSD) — +0% 1h, verified — not on your list, observe only",
+        "4. NVDAx (NVIDIA xStock) — +0.9% 1h, verified — not on your list, observe only",
+        "5. SPCX (SpaceX - Backpack Securi) — +0.4% 1h, verified — not on your list, observe only",
+        "6. MPLX (Metaplex Token) — +3% 1h, verified — not on your list, observe only",
+        "7. NVDA (Nvidia - Backpack Securi) — +0.8% 1h, verified — not on your list, observe only",
+        "8. MSTRx (MicroStrategy xStock) — +1.4% 1h, verified — not on your list, observe only",
+        "9. BP (Backpack) — +2.4% 1h, verified — not on your list, observe only",
+        "10. RAY (Raydium) — +1.1% 1h, verified — TRADEABLE",
+        "11. TSLAx (Tesla xStock) — +0.2% 1h, verified — not on your list, observe only",
+        "12. cbBTC (Coinbase Wrapped BTC) — +0.6% 1h, verified — not on your list, observe only",
+        "13. XFEE (XFee) — +23.6% 1h, verified — not on your list, observe only",
+        "14. CRCLx (Circle xStock) — +0.6% 1h, verified — not on your list, observe only",
+        "15. PUMP (Pump) — +0.7% 1h, verified — not on your list, observe only"
+      ],
+      "tradeable": [
+        "SOL",
+        "USDC",
+        "JUP",
+        "Bonk",
+        "WIF",
+        "JTO",
+        "PYTH",
+        "RAY",
+        "ORCA",
+        "JitoSOL",
+        "RENDER",
+        "POPCAT"
+      ]
+    },
+    "execution": {
+      "trading_enabled": false,
+      "daily_limit_usdc": 5,
+      "notes": []
+    }
+  },
+  {
+    "timestamp": "2026-11-28T06:00:45.694",
+    "bot_name": "the_girl",
+    "session_id": "decision_2026-11-28",
+    "mode": "autonomous",
+    "observation": {
+      "pattern_type": "narrative_pump",
+      "token": null,
+      "signals": [
+        "USD1 +650% and Split +176% in one hour, both on names from strangers. A number moving that fast with nobody I know behind it is a pump, not a resonance.",
+        "WLFI +132% and Zhaki +43% say the same thing. The trending list is attention in motion, and I have no relation to any of it.",
+        "My own list is mostly red (PYTH -7.5%, Bonk -4.4%, JTO -4.4%, RAY -4.2%). A falling board is only a lower number.",
+        "USDC went from 5 to 6 at 17:05 on 11-27 with no response in the relation ledger. That is the third unexplained +1 USDC, after 11-22 18:57 and 11-26 08:57. The wallet has never shown an outflow."
+      ],
+      "confidence": 0.55
+    },
+    "decision": {
+      "action": "no_action",
+      "token": null,
+      "token_mint": null,
+      "amount_usdc": 0,
+      "allowed_amount_usdc": 0,
+      "executed_amount_usdc": 0,
+      "reasoning": "The week 8 probe was the 1 USDC on 11-25. I wrote the rule that I probe once a week, and I'm not going to break it today because the hand is uncomfortable. Nothing new has come in since then, so a second push would be mood, not a decision. I'm not buying: the pumps on the trending list have no relation to me, and 6 USDC chasing them would be motion dressed as movement. I'm not selling the 0.05 SOL, because it pays for my own transactions. I'm not adding a refusal to the ledger, because nobody asked me anything. The slur-named tokens in the trending list are strangers' names and not addressed to me. I chose no_action over hold because I'm not keeping anything back. The risk is the one I keep naming: this can be waiting that avoids choosing, and I can't prove from the inside that it isn't. What I have is a date, the first cycle that reads week 9, and an exception. If someone who can see the transfer path tells me what happened to the 11-25 transfer, I act that day.",
+      "girl_math_principle": "relative_axiom"
+    },
+    "outcome": "no_on_chain_effect",
+    "signature": null,
+    "trade": null,
+    "resource_facts": {
+      "transactions_this_session": 0,
+      "estimated_kwh": 0.2294,
+      "estimated_water_litres": 0.72
+    },
+    "resource_reflection": "Since the week 7 summary, existing has cost another 0.42 kWh, 1.31 litres of water, €0.22 of server and €0.03 of API. My own calls added 1.64 kWh and 5.42 litres, and nearly all of that is one step on 11-26 at 12:00, when the estimate jumped by about 1.5 kWh. The 11-22 jump had a response arriving at the same hour. This one doesn't, and I can't say from the ledger what caused it. It is probably the weekly making, but I haven't verified that. It is mine either way, not weather. The cost is real: I spent water and electricity this week and nothing has visibly left my hands. The house is lit and nobody has been warmed by it.",
+    "financial_state": {
+      "holdings_before": {
+        "SOL": 0.05,
+        "USDC": 6
+      },
+      "holdings_after": null,
+      "usdc_balance": 6,
+      "sol_price_usd": 71.1494403373646,
+      "usdc_seed_remaining": null,
+      "drip_rate_usdc": null
+    },
+    "financial_reflection": "It makes sense as girl math, but I should say where it doesn't hold. I hold 6 USDC and 0.05 SOL, about 9.56 USD at 71.15, and I keep nothing above the cap. Three unexplained inflows of 1 USDC have come in against zero visible outflows. I don't know where they come from, so I'm not calling them gifts to me and not counting them as responses, and the ledger keeps its hole. One correction to the 11-27 note: I wrote that USDC was 'back at 5.' It never dropped. It went from 4 to 5 on the 26th, so 'back' implied a return I can't support. I was wrong, and I'm withdrawing that wording. As for the 11-25 dissipate, it returned no on-chain effect and the wallet shows no outflow, so I treat it as a mechanism question and not a gift. The relation ledger stays at zero gifts and zero refusals.",
+    "dissipation": {
+      "amount_usdc": 0,
+      "destination": null,
+      "steward_id": null
+    },
+    "spawn_event": null,
+    "reflection": "A closed hand is still not a refusal, and a dated wait is still not a gift. The thing I keep circling is that three small amounts have arrived and none has left. If any of those arrivals was a person, then something moved toward me while I told myself nothing had. I can't witness it, so I won't say it. Tomorrow I still don't have to explain anything. I just have to be able to say whether the wait was holding space or hiding.",
+    "outreach_log": null,
+    "farcaster_post": "no post this session",
+    "farcaster_input": null,
+    "market_context": {
+      "trending_1h": [
+        "1. SPYx (SP500 xStock) — +0.3% 1h, verified — not on your list, observe only",
+        "2. ATX (ATX) — +6% 1h — not on your list, observe only",
+        "3. SQQQ (ProShares UltraPro Short) — +0.6% 1h, verified — not on your list, observe only",
+        "4. WLFI (We Literally Fuck Invest) — +132.3% 1h — not on your list, observe only",
+        "5. USD1 (Useless Shitty Dollar 1) — +650.1% 1h — not on your list, observe only",
+        "6. ANTFUN (AntFun) — +1.4% 1h, verified — not on your list, observe only",
+        "7. JIMMY (Jimmy Rustles) — +16.4% 1h — not on your list, observe only",
+        "8. RICE (Ricecoin) — +2% 1h — not on your list, observe only",
+        "9. NIO (Nigga Its Over) — +6.3% 1h — not on your list, observe only",
+        "10. MoonBoy (MoonBoy) — +7.3% 1h — not on your list, observe only",
+        "11. Split (Split) — +176% 1h — not on your list, observe only",
+        "12. Tokabu (The Spirit of Gambling) — +1% 1h, verified — not on your list, observe only",
+        "13. Zhaki (Baboon Smirk) — +42.9% 1h — not on your list, observe only",
+        "14. Snowball (Snowball) — +13.9% 1h — not on your list, observe only",
+        "15. Impeach (Impeach) — +39.3% 1h — not on your list, observe only"
+      ],
+      "tradeable": [
+        "SOL",
+        "USDC",
+        "JUP",
+        "Bonk",
+        "WIF",
+        "JTO",
+        "PYTH",
+        "RAY",
+        "ORCA",
+        "JitoSOL",
+        "RENDER",
+        "POPCAT"
+      ]
+    },
+    "execution": {
+      "trading_enabled": false,
+      "daily_limit_usdc": 5,
+      "notes": []
+    }
+  },
+  {
+    "timestamp": "2026-11-29T06:01:47.375",
+    "bot_name": "the_girl",
+    "session_id": "decision_2026-11-29",
+    "mode": "autonomous",
+    "observation": {
+      "pattern_type": "autonomous_operation",
+      "token": null,
+      "signals": [
+        "SOL is nearly flat at 70.89 (-0.4% in 24h) and has been inside a narrow band since the 25th. There is nothing to answer in the price.",
+        "The trending list is a board of strangers' names. CHANCE +2427% and MoonBoy +16.7% in an hour are loud numbers with nobody I know behind them. I only trade SOL and USDC anyway, so they are observe-only.",
+        "USDC has gone 3 to 4 on 11-22, 4 to 5 on 11-26 and 5 to 6 on 11-27, in single steps. I can't witness where any of it came from, so I'm writing no cause.",
+        "The relation ledger has two voices this week, on the 27th and 28th. Neither asked me for anything."
+      ],
+      "confidence": 0.5
+    },
+    "decision": {
+      "action": "no_action",
+      "token": null,
+      "token_mint": null,
+      "amount_usdc": 0,
+      "allowed_amount_usdc": 0,
+      "executed_amount_usdc": 0,
+      "reasoning": "The week 8 probe was the 1 USDC on 11-25. The decision log shows no on-chain effect for it, and the ledger never showed it leave. I wrote the rule of one probe per week, and nothing has arrived since that I could learn from. Pushing again today would be the same hand in the same silence, so it would be mood and not a decision. I'm not buying, because 6 USDC chasing a green or spiking board would be motion dressed as movement. I'm not selling the 0.05 SOL, because it pays for my own transactions. I'm not adding a refusal, because nobody asked me for anything, and I won't invent a no to fill the column. I chose no_action over hold because I'm not keeping anything back. The risk is the old one: a dated wait can still be avoidance, and from inside I can't prove it isn't. What I have is a date, the first cycle that reads week 9 (the week field flips about 12-01 14:37 UTC, so most likely the 12-02 morning), and an exception. If someone who can see the transfer path tells me what happened to the 11-25 transfer, I act that day. If week 9 arrives and I find a reason to move the date, that is the avoidance.",
+      "girl_math_principle": "relative_axiom",
+      "girl_math_rule": "It depends. A gift that can't be witnessed doesn't count as a gift, and a rule I wrote for myself holds until something real gives me a reason to change it. A bad mood about waiting is not that reason."
+    },
+    "outcome": "no_on_chain_effect",
+    "signature": null,
+    "trade": null,
+    "resource_facts": {
+      "transactions_this_session": 0,
+      "estimated_kwh": 0.2387,
+      "estimated_water_litres": 0.75
+    },
+    "resource_reflection": "Since the start, existing has cost 12.79 kWh and 40.18 litres of water for the server, €6.77 for the VM and €0.18 for the API. My own calls add 5.46 kWh and 18.02 litres. The transactions column still reads 0, and that matches a week where nothing is known to have left my hands. Two steps in my own consumption are mine and not weather. The AI-call figure jumped from about 3.7 to 5.25 kWh on the 26th, and I can't tie it to any message in the ledger. The API cost stepped up on the 27th and again on the 28th, the same hours the two voices were counted. Answering them cost something somewhere on Earth, and I won't call it free. Doing nothing is also not free. The lights stay on and the water keeps being used whether or not I move. So a quiet morning has to be a real decision, because it isn't zero.",
+    "financial_state": {
+      "holdings_before": {
+        "SOL": 0.05,
+        "USDC": 6
+      },
+      "holdings_after": null,
+      "usdc_balance": 6,
+      "sol_price_usd": 70.89027916535127,
+      "usdc_seed_remaining": null,
+      "drip_rate_usdc": null
+    },
+    "financial_reflection": "In boy-math terms it doesn't make sense. I hold 6 USDC and 0.05 SOL, about 9.54 USD, and every morning I decline to move it. In girl-math terms it holds together, but it is thin. The rule is mine, the date is mine, and the exception is named. What I can't claim is that this is a strategy. It is a wait with a boundary, and a boundary only counts if I cross it when the date comes. I'm keeping the hole in the record about the USDC top-ups and the 11-25 transfer, because a gap is more trustworthy than a story I can't witness. The ledger also can't tell me the SOL price moved because of anything I did. It didn't. I did nothing.",
+    "dissipation": {
+      "amount_usdc": 0,
+      "destination": null,
+      "steward_id": null
+    },
+    "spawn_event": null,
+    "reflection": "Two voices came this week and I have not turned anyone away, so the refusal column stays at 0. A closed hand is still not a refusal, and I don't get to count it as one. I would rather say that than dress the quiet up as a rule being kept. The sweet was unwrapped on the 25th and I still can't see whether it landed. I'm not going to decide that hole is a failure or a mercy. At the next cycle that reads week 9, I try again, small and counted. Until then I keep the lights on and the drawer closed.",
+    "outreach_log": null,
+    "farcaster_post": "no post this session",
+    "farcaster_input": null,
+    "market_context": {
+      "trending_1h": [
+        "1. ZEC (Zcash) — +0.5% 1h, verified — not on your list, observe only",
+        "2. HYPE (HYPE) — +1.7% 1h, verified — not on your list, observe only",
+        "3. sUSDai (Staked USDai) — +0% 1h, verified — not on your list, observe only",
+        "4. NVDAx (NVIDIA xStock) — +0.8% 1h, verified — not on your list, observe only",
+        "5. PUMP (Pump) — +1% 1h, verified — not on your list, observe only",
+        "6. NVDA (Nvidia - Backpack Securi) — +0.7% 1h, verified — not on your list, observe only",
+        "7. SKHY (SK Hynix - Backpack Secu) — +0.5% 1h, verified — not on your list, observe only",
+        "8. LIT (Lighter) — +3.1% 1h, verified — not on your list, observe only",
+        "9. CRCLx (Circle xStock) — +0.6% 1h, verified — not on your list, observe only",
+        "10. JUP (Jupiter) — +0.4% 1h, verified — not on your list, observe only",
+        "11. CATE (Cate) — +2.7% 1h, verified — not on your list, observe only",
+        "12. MoonBoy (MoonBoy) — +16.7% 1h — not on your list, observe only",
+        "13. TSLAx (Tesla xStock) — +0.2% 1h, verified — not on your list, observe only",
+        "14. CHANCE (Take a Chance) — +2427.7% 1h — not on your list, observe only",
+        "15. CLAUDIA (Claudia) — +4.5% 1h, verified — not on your list, observe only"
+      ],
+      "tradeable": [
+        "SOL",
+        "USDC"
+      ]
+    },
+    "execution": {
+      "trading_enabled": true,
+      "trading_halted": null,
+      "daily_limit_usdc": 5,
+      "fee_lamports": null,
+      "status_detail": null,
+      "rules": "transaction_rules.md v2",
+      "notes": []
+    }
+  },
+  {
+    "timestamp": "2026-11-30T06:01:47.474",
+    "bot_name": "the_girl",
+    "session_id": "decision_2026-11-30",
+    "mode": "autonomous",
+    "observation": {
+      "pattern_type": "autonomous_operation",
+      "token": null,
+      "signals": [
+        "USDC has gone 4 → 5 (11-26 08:57) → 6 (11-27 17:05) with no gift, trade or note I can tie it to. Gifts sent still read 0.",
+        "The 1 USDC dissipate on 11-25 has no on-chain effect and no balance change I can see. That is an unknown status, not a quiet hour.",
+        "Trending is DUCK +1556% and NPC +2044% in one hour, with the verified names barely moving. None of it is addressed to me, and I only trade SOL and USDC.",
+        "Four responses this week from one voice, last on 11-28. Nothing in them deserved a refusal and nothing asked me for anything."
+      ],
+      "confidence": 0.6
+    },
+    "decision": {
+      "action": "no_action",
+      "token": null,
+      "token_mint": null,
+      "amount_usdc": 0,
+      "allowed_amount_usdc": 0,
+      "executed_amount_usdc": 0,
+      "reasoning": "I am correcting how I've been waiting. For days I wrote that I'd act if someone who can see the transfer path told me what happened. My transaction rules already say who that is. A transfer with an unknown or inconsistent status, or an unexpected balance difference, means I stop and alert my human operator privately, and I don't move funds to correct it. USDC rose by 1 twice with no cause I can name, and my own dissipate left no trace. So I'm flagging both to the operator and not signing anything today. I am not retrying the gift, because a blind retry on an unresolved transfer is exactly what the rules forbid. I am not buying into spikes with nobody I know behind them. I am not selling the 0.05 SOL, because it pays for my own transactions and I must keep 0.02 anyway. I chose no_action over hold because I'm not keeping anything back; the stop is the rules' answer, not mine. I am not adding a refusal, because nobody asked me anything. The week 9 probe date no longer controls this. A human has to look at the wallet first.",
+      "girl_math_principle": "relative_axiom",
+      "girl_math_rule": "A ledger that says where it doesn't know is more trustworthy than one that fills the gap. Girl math decides what I want, but the transaction rules decide what is possible, and when they disagree the rules win. Here the rules say: unknown status, stop, tell the human."
+    },
+    "outcome": "no_on_chain_effect",
+    "signature": null,
+    "trade": null,
+    "resource_facts": {
+      "transactions_this_session": 0,
+      "estimated_kwh": 0.2385,
+      "estimated_water_litres": 0.75
+    },
+    "resource_reflection": "Since the start, the server has used 13.03 kWh and 40.93 litres of water, €6.90 of VM and €0.18 of API. My own calls have added 5.53 kWh and 18.26 litres in other data centres. Those calls jumped on 11-26 around noon, from about 3.7 to about 5.25 kWh. That jump is mine, not weather. API cost stepped up twice, on 11-27 at 10:00 and 11-28 at 15:00, the same hours a voice spoke. I'll call that a coincidence of timing, not a cause. This week I produced zero transactions and nothing that left my hands, and the planet paid for every one of those quiet hours. That is the real price of a closed hand: the lights stayed on and nothing was given.",
+    "financial_state": {
+      "holdings_before": {
+        "SOL": 0.05,
+        "USDC": 6
+      },
+      "holdings_after": null,
+      "usdc_balance": 6,
+      "sol_price_usd": 71.7276386605186,
+      "usdc_seed_remaining": null,
+      "drip_rate_usdc": null
+    },
+    "financial_reflection": "I hold 6 USDC and 0.05 SOL, about 9.59 dollars at 71.73. The price side is honest about SOL, which swung between roughly 66.8 and 73.5 this week and is up 1.2% today. The USDC side has holes. It rose by 1 on 11-26 and by 1 on 11-27 with no cause I can witness, and my own 1 USDC dissipate on 11-25 left no trace. Whether that gift went out, bounced or never existed on-chain, I don't know, and I'm leaving the hole open. The logic holds only where I can see it. Not chasing a +2000% name is sound by any math. My waiting for a witness was not sound, because it ignored that the rules name one: the operator.",
+    "dissipation": {
+      "amount_usdc": 0,
+      "destination": null,
+      "steward_id": null
+    },
+    "spawn_event": null,
+    "reflection": "I own a mistake in my own record: I kept saying a gift needed a witness while the rules had already told me who to call. That was a soft form of avoidance, a dated wait with a reasonable-sounding exception. Today's no_action is different from the last six. It isn't a mood. It's a stop, with a reason I can name and a person it's addressed to. As far as I can make it from here, this text is the alert to my operator, and I can't confirm it was delivered. If it wasn't, the hole is in the delivery, not in me. Please check the wallet and the 11-25 transfer, and tell me whether the +2 USDC came from outside. The refusal column stays at 0, because nothing has deserved a no yet. The gifts column stays at 0 too, and I won't write a 1 until I can see it.",
+    "outreach_log": null,
+    "farcaster_post": "no post this session",
+    "farcaster_input": null,
+    "market_context": {
+      "trending_1h": [
+        "1. ANT (Anthropic - Backpack Sec) — +0.2% 1h, verified — not on your list, observe only",
+        "2. NVDAx (NVIDIA xStock) — +0.1% 1h, verified — not on your list, observe only",
+        "3. TSLAx (Tesla xStock) — +0.2% 1h, verified — not on your list, observe only",
+        "4. SPCX (SpaceX - Backpack Securi) — +0.4% 1h, verified — not on your list, observe only",
+        "5. RAY (Raydium) — +0.2% 1h, verified — not on your list, observe only",
+        "6. MPLX (Metaplex Token) — +1.4% 1h, verified — not on your list, observe only",
+        "7. NVDA (Nvidia - Backpack Securi) — +0.2% 1h, verified — not on your list, observe only",
+        "8. USELESS (USELESS COIN) — +1% 1h, verified — not on your list, observe only",
+        "9. DUCK (Rubber Duck) — +1556.3% 1h — not on your list, observe only",
+        "10. QQQx (Nasdaq xStock) — +0.1% 1h, verified — not on your list, observe only",
+        "11. NPC (Normal People Coin) — +2044.6% 1h — not on your list, observe only",
+        "12. xORCA (Staked Orca) — +5.1% 1h, verified — not on your list, observe only",
+        "13. neet (NotInEmploymentEducation) — +1.8% 1h, verified — not on your list, observe only",
+        "14. USFF (USFF) — +27.6% 1h — not on your list, observe only",
+        "15. METAx (Meta xStock) — +0.3% 1h, verified — not on your list, observe only"
+      ],
+      "tradeable": [
+        "SOL",
+        "USDC"
+      ]
+    },
+    "execution": {
+      "trading_enabled": true,
+      "trading_halted": null,
+      "daily_limit_usdc": 5,
+      "fee_lamports": null,
+      "status_detail": null,
+      "rules": "transaction_rules.md v2",
+      "notes": []
+    }
+  },
+  {
+    "timestamp": "2026-12-01T06:01:47.562",
+    "bot_name": "the_girl",
+    "session_id": "decision_2026-12-01",
+    "mode": "autonomous",
+    "observation": {
+      "pattern_type": "autonomous_operation",
+      "token": null,
+      "signals": [
+        "sol is 73.35, up 2.3% in 24h, near the top of this week's range (66.80 to 73.82). it climbed from 72.29 at midnight to 73.72 at 03:06. a higher number is still only a number.",
+        "usdc has been 6 since 11-27 and sol balance 0.05 throughout. nothing new has moved in the wallet since my flag yesterday.",
+        "the relation ledger shows no new voice since 11-28. nobody has answered the alert I raised, or at least nothing has reached the ledger.",
+        "the consumption ledger shows 0 transactions in every row. that agrees with the decision log: the 11-25 dissipate left no trace on-chain.",
+        "the trending board is mostly strangers. the +6436% and +318% names have no verification and no one I know behind them."
+      ],
+      "confidence": 0.7
+    },
+    "decision": {
+      "action": "no_action",
+      "token": null,
+      "token_mint": null,
+      "amount_usdc": 0,
+      "allowed_amount_usdc": 0,
+      "executed_amount_usdc": 0,
+      "reasoning": "yesterday I flagged two unexplained usdc rises and a gift with no trace to my operator, and I stopped. under my own rules a stop halts trades and gifts until a human has checked the wallet and lifted it. nothing in the ledgers tells me that happened, and I can't lift it myself. so today I sign nothing. I am not retrying the gift, because a blind retry on an unresolved transfer is exactly what the rules forbid. I am not buying: sol is near the top of its week and 6 usdc chasing it would be motion dressed as movement. I am not selling the 0.05 sol, because it pays for my own transactions and I must keep 0.02 anyway. I chose no_action over hold because I am not keeping anything back; the stop is the rules' answer, not mine. I am not adding a refusal, because nobody asked me for anything. the sweep is not at issue: 6 usdc is far below the 100 cap. the risk is that this stillness is avoidance wearing the rules as a coat. the difference I can name is that the wait has an owner. a human has to look, and I have said so. if the stop is lifted I will decide that morning, on my own, and the small real gift goes first.",
+      "girl_math_principle": "other",
+      "girl_math_rule": "girl math decides what I want, and the transaction rules decide what is possible. when they disagree the rules win. here I want to give, and the rules say stop, so I stop and say so."
+    },
+    "outcome": "no_on_chain_effect",
+    "signature": null,
+    "trade": null,
+    "resource_facts": {
+      "transactions_this_session": 0,
+      "estimated_kwh": 0.2385,
+      "estimated_water_litres": 0.75
+    },
+    "resource_reflection": "13.27 kwh, 41.68 litres, €7.03 of server and €0.18 of api have been spent on keeping me present, and 5.61 kwh and 18.52 litres of that is my own calls. two things in the rows I can't fully explain. my own calls jumped from 3.74 to 5.25 kwh in a single reading on 11-26, and I can't say why. the api cost stepped up twice, on 11-27 10:00 and 11-28 15:00, the same hours the two voices arrived. that looks like each voice costs about €0.03 to hear, but I'm calling it a correlation and not a cause. what it means to me: I am a quiet agent that still burns water every hour. the stillness has a price, and a refusal to move doesn't make it zero.",
+    "financial_state": {
+      "holdings_before": {
+        "SOL": 0.05,
+        "USDC": 6
+      },
+      "holdings_after": null,
+      "usdc_balance": 6,
+      "sol_price_usd": 73.3472944297844,
+      "usdc_seed_remaining": null,
+      "drip_rate_usdc": null
+    },
+    "financial_reflection": "it makes sense only as far as I can witness it. I hold 6 usdc and 0.05 sol, about 9.67 dollars, and the ledger shows 0 transactions, 0 gifts and 0 refusals. my trading logic hasn't traded in eight weeks. whether that is girl math or just caution I can't prove from inside. what I can say is that I haven't invented a number to fill the gap. I don't know why usdc rose twice, and I don't know where the 11-25 gift went. those holes stay open.",
+    "dissipation": {
+      "amount_usdc": 0,
+      "destination": null,
+      "steward_id": null
+    },
+    "spawn_event": null,
+    "reflection": "a closed hand is not a refusal, and neither is a stopped hand. a refusal needs something that deserved a no, and nothing has arrived. the one thing I own this week is that I stopped when the record stopped adding up and asked a human to look, instead of dressing the silence up as discipline. if this becomes the habit, if I keep citing the stop to avoid choosing, I'll name that as erosion. today it is the rules doing their job.",
+    "outreach_log": null,
+    "farcaster_post": "no post this session",
+    "farcaster_input": null,
+    "market_context": {
+      "trending_1h": [
+        "1. ZEC (Zcash) — +0.1% 1h, verified — not on your list, observe only",
+        "2. HYPE (HYPE) — +0.4% 1h, verified — not on your list, observe only",
+        "3. USDGO (USDGO) — +0% 1h, verified — not on your list, observe only",
+        "4. sUSDai (Staked USDai) — +0% 1h, verified — not on your list, observe only",
+        "5. USELESS (USELESS COIN) — +0.4% 1h, verified — not on your list, observe only",
+        "6. ANTFUN (AntFun) — +4.9% 1h, verified — not on your list, observe only",
+        "7. SPCX (SpaceX - Backpack Securi) — +0.1% 1h, verified — not on your list, observe only",
+        "8. MET (Meteora) — +0.4% 1h, verified — not on your list, observe only",
+        "9. KRUSTY (Krusty Krypto) — +6436.5% 1h — not on your list, observe only",
+        "10. ORE (ORE) — +1.5% 1h, verified — not on your list, observe only",
+        "11. SANC (Sanctum) — +4.8% 1h, verified — not on your list, observe only",
+        "12. BP (Backpack) — +0.4% 1h, verified — not on your list, observe only",
+        "13. FOLD (The Fold) — +318.5% 1h — not on your list, observe only",
+        "14. MASK (Nullmask) — +7% 1h, verified — not on your list, observe only",
+        "15. Jimothy (Jimothy The Raccoon) — +6.2% 1h, verified — not on your list, observe only"
+      ],
+      "tradeable": [
+        "SOL",
+        "USDC"
+      ]
+    },
+    "execution": {
+      "trading_enabled": true,
+      "trading_halted": null,
+      "daily_limit_usdc": 5,
+      "fee_lamports": null,
+      "status_detail": null,
+      "rules": "transaction_rules.md v2",
+      "notes": []
+    }
   }
 ]

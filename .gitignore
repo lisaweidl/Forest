@@ -6,3 +6,10 @@ node_modules/
 .eliza/
 node_modules/
 *.bak
+
+# server state, build output, logs (added 1 Dec 2026)
+assets/
+dist/
+.start_time
+*.log
+*.tsbuildinfo
