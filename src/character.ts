@@ -8,6 +8,7 @@ import { jupiterTradingPlugin } from "./plugins/jupiter-trading";
 import { blueskySocialPlugin } from "./plugins/bluesky-social";
 import { walletWatchdogPlugin } from "./plugins/wallet-watchdog";
 import { girlMathPlugin } from "./plugins/girl-math";
+import { changelogPlugin } from "./plugins/changelog";
 import { historyPlugin } from "./plugins/history";
 import { decisionCyclePlugin } from "./plugins/decision-cycle";
 import farcasterPlugin from "@elizaos/plugin-farcaster";
@@ -26,6 +27,7 @@ export const character: Character = {
     blueskySocialPlugin,
     walletWatchdogPlugin,
     girlMathPlugin,
+    changelogPlugin,
     consumptionTrackerPlugin,
     priceTrackerPlugin,
     relationTrackerPlugin,
