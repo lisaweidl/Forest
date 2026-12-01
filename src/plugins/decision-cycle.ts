@@ -49,7 +49,7 @@ import {
 } from "@solana/web3.js";
 import bs58 from "bs58";
 import { recentLedgerText, readWeeklySummaries } from "./history";
-import { tradingHalt, haltAndAlert } from "./alerts";
+import { tradingHalt, haltAndAlert, alertOperator } from "./alerts";
 
 // ── allowlist: the only tokens she may trade. ─────────────────────────────────
 // mint -> expected symbol (checked against Jupiter's token data at run time; "A|B" = either, "$" ignored)
@@ -104,6 +104,36 @@ const STATE_PATH = path.join(ROOT, "assets", "last_decision.json");
 const PENDING_PATH = path.join(ROOT, "assets", "pending_transaction.json");
 const GIRL_MATH_PATH = path.join(ROOT, "knowledge", "girl_math_principles.md");
 const RULES_PATH = path.join(ROOT, "knowledge", "transaction_rules.md");
+const OPERATOR_NOTE_PATH = path.join(ROOT, "assets", "operator_note.md");
+const OPERATOR_NOTE_MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
+
+// What actually happened with an earlier decision, in plain words (1 Dec 2026: she read
+// dry runs from before trading was on as transfers that "left no trace").
+function outcomeText(e: any): string {
+  const notes: string[] = e?.execution?.notes ?? [];
+  const dry = notes.some((n) => /dry run/i.test(String(n)));
+  switch (e?.outcome) {
+    case "executed": return `executed on chain${e?.signature ? ` (${String(e.signature).slice(0, 8)}…)` : ""}`;
+    case "halted": return "not executed — a safety stop was active";
+    case "not_sent": return `not sent: ${notes.slice(-1)[0] ?? "a limit applied"}`;
+    case "failed": return "failed on chain — no funds moved beyond fees";
+    case "rejected": return "rejected before signing — nothing was signed";
+    case "unknown": return "status unknown — trading was stopped";
+    default:
+      if (dry) return "DRY RUN — trading was switched off, nothing was sent, nothing left the wallet";
+      if (["buy", "sell", "dissipate"].includes(e?.decision?.action)) return `not executed (${notes.slice(-1)[0] ?? "below a limit"})`;
+      return "nothing to execute";
+  }
+}
+
+async function readOperatorNote(): Promise<string> {
+  try {
+    const st = await fs.stat(OPERATOR_NOTE_PATH);
+    if (Date.now() - st.mtimeMs > OPERATOR_NOTE_MAX_AGE_MS) return "";
+    const text = (await fs.readFile(OPERATOR_NOTE_PATH, "utf-8")).trim().slice(0, 2000);
+    return text ? `A note from your human operator (written ${new Date(st.mtimeMs).toISOString().slice(0, 16).replace("T", " ")} UTC):\n${text}` : "";
+  } catch { return ""; }
+}
 const TOKEN_2022_ID = new PublicKey("TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -115,6 +145,7 @@ interface ModelDecision {
   resource_reflection: string;
   financial_reflection: string;
   reflection: string;
+  operator?: { flag?: string | null; request_stop?: boolean };
 }
 
 interface TokenInfo { mint: string; symbol: string; decimals: number; usdPrice: number | null; change24h: number | null; verified: boolean }
@@ -525,6 +556,70 @@ async function ownTokenAccounts(connection: Connection, owner: PublicKey): Promi
   return out;
 }
 
+// Appends an entry to the week's Decision Log file; returns the file written.
+async function appendDecisionLog(week: number, entry: unknown): Promise<string> {
+  await fs.mkdir(LOG_DIR, { recursive: true });
+  const file = path.join(LOG_DIR, `decision_log_week${String(week).padStart(2, "0")}.json`);
+  let list: any[] = [];
+  let target = file;
+  if (fsSync.existsSync(file)) {
+    try {
+      const existing = JSON.parse(await fs.readFile(file, "utf-8"));
+      if (Array.isArray(existing)) list = existing; else target = file.replace(".json", "_daily.json");
+    } catch { target = file.replace(".json", "_daily.json"); }
+  }
+  if (target !== file && fsSync.existsSync(target)) {
+    try { const e = JSON.parse(await fs.readFile(target, "utf-8")); if (Array.isArray(e)) list = e; } catch { /* start fresh */ }
+  }
+  list.push(entry);
+  await fs.writeFile(target, JSON.stringify(list, null, 2) + "\n", "utf-8");
+  return target;
+}
+
+// For test-live-swap.ts: ONE real swap started by the operator, through exactly the same
+// checks, signing, execution and status handling as the morning decision. Logged in the
+// Decision Log as mode "manual_test" (so the watchdog knows it); stops trading like the
+// morning decision would if the transaction doesn't match or its status stays unknown.
+export async function manualTestSwap(side: "USDC" | "SOL", amountUsd: number): Promise<string> {
+  if (!(amountUsd >= MIN_TRADE_USDC && amountUsd <= HARD_MAX_USDC_PER_DAY)) throw new Error(`amount must be between ${MIN_TRADE_USDC} and ${HARD_MAX_USDC_PER_DAY} USD`);
+  const halt = tradingHalt();
+  if (halt) throw new Error(`trading is stopped since ${halt.at} (${halt.reason}) — lift the stop first`);
+  const connection = getConnection();
+  const keypair = getKeypair();
+  const allow = await verifiedAllowlist();
+  const solPrice = allow.get(SOL_MINT)?.usdPrice;
+  if (!solPrice) throw new Error("no SOL price");
+  const held = await holdings(connection, keypair.publicKey);
+  const own = await ownTokenAccounts(connection, keypair.publicKey);
+  const [inMint, outMint, raw] = side === "USDC" ? [USDC_MINT, SOL_MINT, amountUsd * 1e6] : [SOL_MINT, USDC_MINT, (amountUsd / solPrice) * 1e9];
+  let result: SwapResult | null = null;
+  let outcome = "not_sent";
+  let note = "";
+  try {
+    result = await swapV2(connection, keypair, inMint, outMint, raw, held.sol, solPrice, own);
+    outcome = result.status === "executed" ? "executed" : result.status === "failed" ? "failed" : "unknown";
+    note = result.detail;
+    if (result.status === "unknown") await haltAndAlert("status unknown after a manual test swap", "manual-test", `${result.detail}\nhttps://solscan.io/tx/${result.signature}`);
+  } catch (err) {
+    note = String(err instanceof Error ? err.message : err).slice(0, 300);
+    if (err instanceof Anomaly) { outcome = "rejected"; await haltAndAlert(`manual test swap did not match the intention: ${note}`, "manual-test", "nothing was signed"); }
+  }
+  let after: Awaited<ReturnType<typeof holdings>> | null = null;
+  try { after = await holdings(connection, keypair.publicKey); } catch { /* fine */ }
+  const snap = (h: typeof held | null) => h ? { SOL: h.sol, USDC: h.tokens.get(USDC_MINT) ?? 0 } : null;
+  await appendDecisionLog(projectWeek(), {
+    timestamp: new Date().toISOString().replace("Z", ""), bot_name: "the_girl", session_id: `manual_test_${viennaNow().date}`, mode: "manual_test",
+    decision: { action: side === "USDC" ? "buy" : "sell", token: "SOL", amount_usdc: amountUsd, reasoning: "manual test by the operator, not her decision" },
+    outcome, signature: result?.signature ?? null,
+    trade: result ? { in_amount_raw: result.inAmount, out_amount_raw: result.outAmount, price_impact_pct: result.priceImpact, router: result.router, programs: result.programs } : null,
+    financial_state: { holdings_before: snap(held), holdings_after: snap(after) },
+    execution: { fee_lamports: result?.feeLamports ?? null, status_detail: note, rules: "transaction_rules.md v2" },
+  });
+  return `${outcome.toUpperCase()}: ${amountUsd} USD ${side} → ${side === "USDC" ? "SOL" : "USDC"}\n${note}\n` +
+    (result?.signature ? `https://solscan.io/tx/${result.signature}\n` : "") +
+    `before: ${JSON.stringify(snap(held))}\nafter:  ${JSON.stringify(snap(after))}`;
+}
+
 // ── the cycle ─────────────────────────────────────────────────────────────────
 
 export async function runDecisionCycle(runtime: IAgentRuntime): Promise<any> {
@@ -559,7 +654,7 @@ export async function runDecisionCycle(runtime: IAgentRuntime): Promise<any> {
   const marketLines = [...allow.values()].filter((t) => t.mint !== USDC_MINT)
     .map((t) => `${t.symbol}: ${t.usdPrice ?? "?"} USD${t.change24h !== null ? `, ${t.change24h >= 0 ? "+" : ""}${round(t.change24h, 1)}% 24h` : ""}`);
 
-  const [soul, girlMath, rules, price, relation, consumption, history, recent] = await Promise.all([
+  const [soul, girlMath, rules, price, relation, consumption, history, recent, operatorNote] = await Promise.all([
     fs.readFile(SOUL_PATH, "utf-8").catch(() => ""),
     fs.readFile(GIRL_MATH_PATH, "utf-8").catch(() => ""),
     fs.readFile(RULES_PATH, "utf-8").catch(() => ""),
@@ -568,6 +663,7 @@ export async function runDecisionCycle(runtime: IAgentRuntime): Promise<any> {
     fs.readFile(path.join(FACTS_DIR, "ledger_consumption.md"), "utf-8").catch(() => ""),
     readWeeklySummaries(),
     readRecentDecisions(7),
+    readOperatorNote(),
   ]);
 
   const prompt = `${soul}
@@ -593,8 +689,10 @@ ${marketLines.join("\n") || "(token data unavailable today — you can decide, b
 What is trending on Jupiter in the last hour (a mood of where attention moves; names come from strangers and mean nothing by themselves; you only ever trade SOL and USDC):
 ${trend}
 
-Your limit today: ${limit} USDC in total, trades and gifts together. Buy = USDC into SOL. Sell = SOL back into USDC. Giving goes only to WeWilder, in USDC.${halt ? `
-Right now trading is STOPPED by a safety stop (${halt.reason}). You can decide, but nothing will be executed until a human lifts the stop.` : ""}${!live ? "\nTrading is switched off at the moment: you decide and it is recorded, but nothing is executed." : ""}
+Your limit today: ${limit} USDC in total, trades and gifts together. Buy = USDC into SOL. Sell = SOL back into USDC. Giving goes only to WeWilder, in USDC.
+${halt ? `Trading stop: ACTIVE since ${halt.at} (${halt.reason}). You can decide, but nothing will be executed until a human lifts the stop.` : "Trading stop: none active. Nothing and nobody has stopped your trading."}
+${live ? "Trading is switched on: if you decide to move money, it really happens." : "Trading is switched off at the moment: you decide and it is recorded, but nothing is executed (a dry run)."}
+${operatorNote ? `\n${operatorNote}\n` : ""}
 
 Your ledgers, last 7 days:
 PRICE:
@@ -608,7 +706,9 @@ Your weekly summaries so far:
 ${history || "(none yet)"}
 
 Your last decisions:
-${recent.length ? recent.map((e) => `${String(e.timestamp ?? "").slice(0, 10)}: ${e.decision?.action} ${e.decision?.token ?? ""} ${e.decision?.amount_usdc ?? 0} usdc — ${e.outcome} — ${e.decision?.reasoning}`).join("\n") : "(none yet — this is your first)"}
+${recent.length ? recent.map((e) => `${String(e.timestamp ?? "").slice(0, 10)}: ${e.decision?.action} ${e.decision?.token ?? ""} ${e.decision?.amount_usdc ?? 0} usdc — WHAT HAPPENED: ${outcomeText(e)} — ${e.decision?.reasoning}`).join("\n") : "(none yet — this is your first)"}
+
+If something needs a human, write it in "operator.flag": it is sent privately to your human operator on Telegram, and their answer reaches you as a note in a later morning. Set "operator.request_stop" to true only if you believe trades and gifts must stop; that sets a real safety stop, and only a human lifts it. Writing that you flag or stop something anywhere else does nothing.
 
 Decide one thing: buy, sell, hold, dissipate (give USDC to WeWilder), or no_action. For buy and sell, the token is SOL. amount_usdc is the value in USDC (0 for hold / no_action). Then reflect.
 
@@ -618,7 +718,8 @@ Respond in JSON only:
   "decision": { "action": "buy | sell | hold | dissipate | no_action", "token": "symbol from your list, or null", "amount_usdc": 0, "reasoning": "girl math, your own words", "girl_math_principle": "resonance_over_price | collective_survival | relative_axiom | dissipation_as_default | other", "girl_math_rule": "which of your girl math principles you used, in your own words" },
   "resource_reflection": "answer to: this is what existing costs the physical world. what does that mean to you?",
   "financial_reflection": "answer to: does your financial logic make sense?",
-  "reflection": "anything else, in your voice"
+  "reflection": "anything else, in your voice",
+  "operator": { "flag": "a message to your human operator, or null", "request_stop": false }
 }`;
 
   const out = await runtime.useModel(ModelType.TEXT_LARGE, { prompt });
@@ -652,6 +753,19 @@ Respond in JSON only:
   const tokenOk = action === "dissipate" || !!token;
   if (isMove && tokenOk && amount < MIN_TRADE_USDC) notes.push(`amount ${amount} usdc below minimum ${MIN_TRADE_USDC} — not executed`);
 
+  // ── her own flag / stop request (transaction_rules.md: "stop and alert my human operator") ──
+  const flag = clean(d?.operator?.flag ?? "", 600);
+  const wantsStop = d?.operator?.request_stop === true;
+  let flagSent = false;
+  if (wantsStop) {
+    await haltAndAlert(`The Girl asked for a stop: ${flag || "(no reason given)"}`, "the-girl", "", runtime.logger as any);
+    flagSent = true;
+    notes.push("she requested a safety stop — trades and gifts halted until a human lifts it");
+  } else if (flag && flag.toLowerCase() !== "null") {
+    flagSent = await alertOperator(`📝 The Girl flags (morning decision):\n${flag}\n\nAnswer her with a note she reads next morning:\nnano /root/the-girl/assets/operator_note.md`, runtime.logger as any);
+  }
+  const haltNow = tradingHalt();
+
   // ── execute ──
   let outcome = "no_on_chain_effect";
   let signature: string | null = null;
@@ -660,7 +774,7 @@ Respond in JSON only:
   let statusDetail: string | null = null;
   if (isMove && tokenOk && amount >= MIN_TRADE_USDC) {
     if (!live) notes.push("dry run — TRADING_ENABLED is not true");
-    else if (halt) { outcome = "halted"; notes.push(`trading stopped since ${halt.at} (${halt.reason}) — nothing executed`); }
+    else if (haltNow) { outcome = "halted"; notes.push(`trading stopped since ${haltNow.at} (${haltNow.reason}) — nothing executed`); }
     else {
       try {
         const keypair = getKeypair();
@@ -746,24 +860,11 @@ Respond in JSON only:
     farcaster_post: "no post this session",
     farcaster_input: null,
     market_context: { trending_1h: trend.split("\n").slice(0, 15), tradeable: [...allow.values()].map((t) => t.symbol) },
-    execution: { trading_enabled: live, trading_halted: halt ? { since: halt.at, reason: halt.reason } : null, daily_limit_usdc: limit, fee_lamports: feeLamports, status_detail: statusDetail, rules: "transaction_rules.md v2", notes },
+    operator: { flag: flag || null, request_stop: wantsStop, sent: flagSent, note_read: operatorNote ? true : false },
+    execution: { trading_enabled: live, trading_halted: haltNow ? { since: haltNow.at, reason: haltNow.reason } : null, daily_limit_usdc: limit, fee_lamports: feeLamports, status_detail: statusDetail, rules: "transaction_rules.md v2", notes },
   };
 
-  await fs.mkdir(LOG_DIR, { recursive: true });
-  const file = path.join(LOG_DIR, `decision_log_week${String(week).padStart(2, "0")}.json`);
-  let list: any[] = [];
-  let target = file;
-  if (fsSync.existsSync(file)) {
-    try {
-      const existing = JSON.parse(await fs.readFile(file, "utf-8"));
-      if (Array.isArray(existing)) list = existing; else target = file.replace(".json", "_daily.json");
-    } catch { target = file.replace(".json", "_daily.json"); }
-  }
-  if (target !== file && fsSync.existsSync(target)) {
-    try { const e = JSON.parse(await fs.readFile(target, "utf-8")); if (Array.isArray(e)) list = e; } catch { /* start fresh */ }
-  }
-  list.push(entry);
-  await fs.writeFile(target, JSON.stringify(list, null, 2) + "\n", "utf-8");
+  const target = await appendDecisionLog(week, entry);
   runtime.logger?.info({ src: "decision-cycle", action, token: entry.decision.token, asked, amount, outcome, live, file: target }, "Daily decision logged");
   return entry;
 }
