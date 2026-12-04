@@ -6,7 +6,8 @@
  *
  * Counts message cycles on every message; writes one row per hour on its own clock
  * (checked every 10 minutes), so the standing debit is recorded in quiet hours too.
- * Reads transaction count from keeper log, calculates kWh/water
+ * Counts her own on-chain transactions of the last 7 days (Decision Log + sweep;
+ * before 4 Dec 2026 this read the keeper's logs and stayed 0), calculates kWh/water
  * from fixed physical constants, writes ledger_consumption.md.
  *
  * Time base: the PROJECT start (assets/project_start.json), not the process start.
@@ -166,34 +167,32 @@ const sessionStats: SessionStats = {
   running: false,
 };
 
+// Her own on-chain transactions in the last 7 days (4 Dec 2026). Before, this counted
+// lines in the keeper's logs; the keeper has been off since November, so the column
+// stayed 0 although she signs transactions herself. Now: every transaction she signed
+// and that reached the chain (executed, or failed with a fee) — morning decisions and
+// manual tests from the Decision Log, plus the sweep (assets/last_sweep.json).
 async function readKeeperTransactionCount(): Promise<number> {
+  const since = Date.now() - 7 * 24 * HOUR_MS;
+  const seen = new Set<string>();
+  const logDir = path.join(process.cwd(), "alambic", "decision_log");
   try {
-    const { execFile } = await import("node:child_process");
-    const { promisify } = await import("node:util");
-    const exec = promisify(execFile);
-    const { stdout } = await exec("journalctl", [
-      "-u", "keeper.service",
-      "-u", "keeper-weekly.service",
-      "--since", "7 days ago",
-      "--no-pager",
-      "-o", "cat",
-    ]);
-    const lines = stdout.split("\n");
-    let count = 0;
-    for (const line of lines) {
-      if (
-        line.includes("gas top-up sent") ||
-        line.includes("drip sent") ||
-        line.includes("Transaction confirmed") ||
-        line.includes("tx signature")
-      ) {
-        count++;
-      }
+    for (const f of (await fs.readdir(logDir)).filter((n) => n.endsWith(".json"))) {
+      try {
+        const list = JSON.parse(await fs.readFile(path.join(logDir, f), "utf-8"));
+        if (!Array.isArray(list)) continue;
+        for (const e of list) {
+          const t = Date.parse(String(e?.timestamp ?? "") + "Z");
+          if (typeof e?.signature === "string" && e.signature && ["executed", "failed"].includes(e?.outcome) && !isNaN(t) && t >= since) seen.add(e.signature);
+        }
+      } catch { /* unreadable file */ }
     }
-    return count;
-  } catch {
-    return 0;
-  }
+  } catch { /* no decision log yet */ }
+  try {
+    const s = JSON.parse(await fs.readFile(path.join(process.cwd(), "assets", "last_sweep.json"), "utf-8"));
+    if (s?.signature && Number(s?.timestamp) >= since) seen.add(s.signature);
+  } catch { /* no sweep yet */ }
+  return seen.size;
 }
 
 function calculateConsumption(stats: SessionStats, uptimeHours: number): {
@@ -263,7 +262,7 @@ async function writeConsumptionLedger(factsDir: string, newRow: ConsumptionRow):
   const allRows = [...existingRows, newRow];
   let markdown = `# Consumption Ledger\n\n`;
   markdown += `*Accumulating record of what it costs to exist. Updated every hour.*\n\n`;
-  markdown += `*Constants since 13 Nov 2026 (maximum values of the cited sources; water includes electricity generation): server 8.568 W, PUE 1.16, water 3.142 L/kWh; Claude Sonnet 5.518 Wh per call, video 473 Wh, sound 8.8 Wh, image 3.3 Wh, water for calls 3.30 L/kWh. Rows before 13 Nov used 8 W, PUE 1.3, 1.6 L/kWh. Formulas and sources: header of consumption-tracker.ts. Hours, kWh, water and VM cost count from the project start (6 Oct 2026). API cost is an estimate (claude-sonnet-5-5 since 8 Nov 2026). Rows before 8 Nov 2026 counted from the last agent restart and are lower. The last two columns estimate the energy and water of her Claude calls and fal generations (video, sound, images), counted since 13 Nov 2026; these happen in other data centres, not on this server.*\n\n`;
+  markdown += `*Constants since 13 Nov 2026 (maximum values of the cited sources; water includes electricity generation): server 8.568 W, PUE 1.16, water 3.142 L/kWh; Claude Sonnet 5.518 Wh per call, video 473 Wh, sound 8.8 Wh, image 3.3 Wh, water for calls 3.30 L/kWh. Rows before 13 Nov used 8 W, PUE 1.3, 1.6 L/kWh. Formulas and sources: header of consumption-tracker.ts. Hours, kWh, water and VM cost count from the project start (6 Oct 2026). API cost is an estimate (claude-sonnet-5-5 since 8 Nov 2026). Rows before 8 Nov 2026 counted from the last agent restart and are lower. The last two columns estimate the energy and water of her Claude calls and fal generations (video, sound, images), counted since 13 Nov 2026; these happen in other data centres, not on this server. Transactions = transactions she signed in the last 7 days (decision log and sweep); rows before 4 Dec 2026 counted the old keeper's logs instead and show 0 although she had signed transactions.*\n\n`;
   markdown += `| Time (UTC) | Week | Hours since start | Transactions | Estimated kWh | Water (litres) | VM cost (€) | API cost (€) | AI calls kWh (est.) | AI calls water (L, est.) |\n`;
   markdown += `|---|---|---|---|---|---|---|---|---|---|\n`;
   if (allRows.length === 0) {
